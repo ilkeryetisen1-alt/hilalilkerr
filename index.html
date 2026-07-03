@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hilal 💖</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#fff;background:#000}body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 50% 20%,rgba(255,92,172,.45),transparent 34%),linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.72));z-index:1;pointer-events:none}.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.2s ease, transform 8s ease;z-index:0}.bg1{opacity:1;filter:brightness(.62)}.bg2{opacity:0;filter:brightness(.7)}.show-second .bg1{opacity:0}.show-second .bg2{opacity:1;transform:scale(1.04)}.card{position:fixed;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,430px);padding:28px 18px;text-align:center;border-radius:30px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.36);backdrop-filter:blur(14px);box-shadow:0 0 55px rgba(255,70,160,.65)}h1{margin:0 0 12px;font-size:clamp(28px,8vw,40px);line-height:1.16;text-shadow:0 0 22px #ff3c9d}.date{font-size:18px;opacity:.95;margin:10px 0 20px}.note{font-size:17px;line-height:1.55;margin:0 0 20px;text-shadow:0 0 12px rgba(255,80,160,.8)}button{border:0;padding:15px 30px;margin:8px;border-radius:999px;font-size:19px;font-weight:800;color:white;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.25),0 0 22px rgba(255,255,255,.18)}#yes{background:linear-gradient(135deg,#20d873,#079e4f)}#no{background:linear-gradient(135deg,#ff3568,#c90032)}#final{display:none}.show-second #question{display:none}.show-second #final{display:block}.photo-frame{width:100%;border-radius:24px;overflow:hidden;border:3px solid rgba(255,255,255,.72);box-shadow:0 0 35px rgba(255,80,160,.62);margin:16px 0}.photo-frame img{display:block;width:100%;max-height:410px;object-fit:cover}.big{font-size:clamp(30px,8vw,44px);font-weight:900;color:#ffd0e8;text-shadow:0 0 24px #ff3c9d}.small{font-size:16px;line-height:1.5}.heart,.love,.petal{position:fixed;z-index:4;pointer-events:none}.heart{top:-50px;animation:fall linear forwards}.petal{top:-50px;animation:fallPetal linear forwards}.love{font-weight:900;color:#ffd6ec;text-shadow:0 0 15px #ff3c9d;animation:floatUp 6s linear forwards}.tap{position:fixed;z-index:20;left:50%;bottom:18px;transform:translateX(-50%);display:none;background:linear-gradient(135deg,#ff3d96,#ff86bd);padding:13px 22px;border-radius:999px;font-weight:900;box-shadow:0 0 28px rgba(255,80,160,.7)}@keyframes fall{to{transform:translateY(115vh) rotate(360deg);opacity:0}}@keyframes fallPetal{to{transform:translate(40px,115vh) rotate(240deg);opacity:0}}@keyframes floatUp{from{transform:translateY(0) scale(1);opacity:1}to{transform:translateY(-170px) scale(1.08);opacity:0}}@media(max-width:430px){.card{padding:24px 14px}button{padding:14px 25px;font-size:18px}}
+</style>
+</head>
+<body>
+<img class="bg bg1" src="photo1.jpg" alt="arka plan 1">
+<img class="bg bg2" src="photo2.jpg" alt="arka plan 2">
+
+<section class="card" id="question">
+  <h1>Hilal’im 💖<br>Benimle bir ömür geçirir misin?</h1>
+  <p class="note">Kalbimin en güzel yeri hep seninle dolu 🌹<br>Sen benim en güzel hikayemsin.</p>
+  <div class="date">25.06.2026 💍</div>
+  <button id="yes">Evet 💖</button>
+  <button id="no">Hayır 😢</button>
+</section>
+
+<section class="card" id="final">
+  <div class="big">Biliyordum aşkım! 💖</div>
+  <p class="small">Sonsuza kadar seninle… 🌙✨<br>İyi ki varsın, iyi ki benimlesin.</p>
+  <div class="photo-frame"><img src="photo2.jpg" alt="fotoğraf 2"></div>
+  <p class="small">Seni çok seviyorum Hilal’im 🌹</p>
+</section>
+
+<div class="tap" id="tap">🎵 Müziği başlatmak için dokun</div>
+
+<audio id="music1" autoplay loop preload="auto" playsinline>
+  <source src="music1.mp3" type="audio/mpeg">
+</audio>
+<audio id="music2" loop preload="auto" playsinline>
+  <source src="music2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music1=document.getElementById('music1');
+const music2=document.getElementById('music2');
+const tap=document.getElementById('tap');
+const yes=document.getElementById('yes');
+const no=document.getElementById('no');
+
+async function startMusic1(){
+  music1.volume=.85;
+  try{ await music1.play(); tap.style.display='none'; }
+  catch(e){ tap.style.display='block'; }
+}
+window.addEventListener('load', startMusic1);
+document.addEventListener('click', startMusic1, {once:true});
+document.addEventListener('touchstart', startMusic1, {once:true});
+tap.onclick=startMusic1;
+
+function runAway(){
+  no.style.position='fixed';
+  no.style.left=(Math.random()*70+10)+'vw';
+  no.style.top=(Math.random()*70+10)+'vh';
+}
+no.addEventListener('mouseover',runAway);
+no.addEventListener('click',runAway);
+no.addEventListener('touchstart',runAway);
+
+yes.onclick=async()=>{
+  document.body.classList.add('show-second');
+  tap.style.display='none';
+  music1.pause();
+  music1.currentTime=0;
+  music2.volume=.9;
+  try{ await music2.play(); }catch(e){}
+  setInterval(createHeart,85);
+  setInterval(createLove,450);
+  setInterval(createPetal,170);
+};
+
+function createHeart(){
+  const h=document.createElement('div');
+  h.className='heart';
+  const icons=['❤️','💖','💕','💘','💞','✨','💍'];
+  h.textContent=icons[Math.floor(Math.random()*icons.length)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(18+Math.random()*28)+'px';
+  h.style.animationDuration=(3+Math.random()*4)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+}
+function createPetal(){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.textContent='🌹';
+  p.style.left=Math.random()*100+'vw';
+  p.style.fontSize=(16+Math.random()*18)+'px';
+  p.style.animationDuration=(5+Math.random()*5)+'s';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),10000);
+}
+function createLove(){
+  const t=document.createElement('div');
+  t.className='love';
+  const texts=['Seni seviyorum 💖','Hilal’im 🌙','İyi ki varsın 🌹','Kalbim seninle 💕','Bir ömür seninle ✨','Sonsuza kadar 💍'];
+  t.textContent=texts[Math.floor(Math.random()*texts.length)];
+  t.style.left=(Math.random()*74+8)+'vw';
+  t.style.top=(Math.random()*70+15)+'vh';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),6000);
+}
+setInterval(createHeart,320);
+setInterval(createLove,1250);
+setInterval(createPetal,900);
+</script>
+</body>
+</html>
